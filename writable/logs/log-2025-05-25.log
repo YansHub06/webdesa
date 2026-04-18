@@ -1,0 +1,117 @@
+CRITICAL - 2025-05-25 02:50:40 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "v_detail_berita.php"
+[Method: GET, Route: berita/detail/5]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 41.
+ 1 SYSTEMPATH\View\View.php(222): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('v_detail_berita.php')
+ 2 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('v_detail_berita', [], true)
+ 3 APPPATH\Views\v_front_end.php(83): view('v_detail_berita')
+ 4 SYSTEMPATH\View\View.php(234): include('E:\\laragon\\www\\desa_ci4\\app\\Views\\v_front_end.php')
+ 5 SYSTEMPATH\View\View.php(237): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 6 SYSTEMPATH\Common.php(1171): CodeIgniter\View\View->render('v_front_end', [], true)
+ 7 APPPATH\Controllers\BeritaUser.php(33): view('v_front_end', [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('E:\\laragon\\www\\desa_ci4\\public\\index.php')
+CRITICAL - 2025-05-25 02:53:15 --> Error: Class "App\Models\ModelKomentar" not found
+[Method: GET, Route: berita/detail/5]
+in APPPATH\Controllers\BeritaUser.php on line 23.
+ 1 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+ 2 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+ 3 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 4 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 5 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 6 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 7 SYSTEMPATH\rewrite.php(44): require_once('E:\\laragon\\www\\desa_ci4\\public\\index.php')
+ERROR - 2025-05-25 02:54:15 --> mysqli_sql_exception: Table 'desa.tbl_komentar' doesn't exist in E:\laragon\www\desa_ci4\system\Database\MySQLi\Connection.php:312
+Stack trace:
+#0 E:\laragon\www\desa_ci4\system\Database\MySQLi\Connection.php(312): mysqli->query('SELECT *\nFROM `...', 0)
+#1 E:\laragon\www\desa_ci4\system\Database\BaseConnection.php(735): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *\nFROM `...')
+#2 E:\laragon\www\desa_ci4\system\Database\BaseConnection.php(649): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM `...')
+#3 E:\laragon\www\desa_ci4\system\Database\BaseBuilder.php(1644): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 E:\laragon\www\desa_ci4\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 E:\laragon\www\desa_ci4\system\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+#6 E:\laragon\www\desa_ci4\app\Controllers\BeritaUser.php(29): CodeIgniter\BaseModel->findAll()
+#7 E:\laragon\www\desa_ci4\system\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+#8 E:\laragon\www\desa_ci4\system\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+#9 E:\laragon\www\desa_ci4\system\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 E:\laragon\www\desa_ci4\system\Boot.php(325): CodeIgniter\CodeIgniter->run()
+#11 E:\laragon\www\desa_ci4\system\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 E:\laragon\www\desa_ci4\public\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 E:\laragon\www\desa_ci4\system\rewrite.php(44): require_once('E:\\laragon\\www\\...')
+#14 {main}
+CRITICAL - 2025-05-25 02:54:15 --> CodeIgniter\Database\Exceptions\DatabaseException: Table 'desa.tbl_komentar' doesn't exist
+[Method: GET, Route: berita/detail/5]
+in SYSTEMPATH\Database\BaseConnection.php on line 689.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1644): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = :id_berita:
+ORDER BY `created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Controllers\BeritaUser.php(29): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+ 6 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+ 7 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('E:\\laragon\\www\\desa_ci4\\public\\index.php')
+CRITICAL - 2025-05-25 02:54:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Table 'desa.tbl_komentar' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 317.
+ 1 SYSTEMPATH\Database\BaseConnection.php(735): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = \'5\'
+ORDER BY `created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(649): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = \'5\'
+ORDER BY `created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1644): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = :id_berita:
+ORDER BY `created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\BeritaUser.php(29): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+ 8 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+ 9 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('E:\\laragon\\www\\desa_ci4\\public\\index.php')
+CRITICAL - 2025-05-25 02:54:15 --> [Caused by] mysqli_sql_exception: Table 'desa.tbl_komentar' doesn't exist
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 312.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(312): mysqli->query('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = \'5\'
+ORDER BY `created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(735): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = \'5\'
+ORDER BY `created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(649): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = \'5\'
+ORDER BY `created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1644): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `tbl_komentar`
+WHERE `id_berita` = :id_berita:
+ORDER BY `created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Controllers\BeritaUser.php(29): CodeIgniter\BaseModel->findAll()
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\BeritaUser->detail('5')
+ 9 SYSTEMPATH\CodeIgniter.php(509): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\BeritaUser))
+10 SYSTEMPATH\CodeIgniter.php(355): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(325): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(67): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(56): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('E:\\laragon\\www\\desa_ci4\\public\\index.php')
+INFO - 2025-05-25 02:57:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-05-25 03:04:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-05-25 03:05:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2025-05-25 03:42:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
